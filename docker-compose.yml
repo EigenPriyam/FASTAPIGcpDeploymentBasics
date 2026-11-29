@@ -16,5 +16,21 @@ services:
       timeout: 3s
       retries: 10
 
+  app:
+    build: .
+    environment:
+      # "db" is the Postgres service above; inside a container, localhost is the container itself
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      PORT: "8080"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CHECK_TIMEOUT_SECONDS: ${CHECK_TIMEOUT_SECONDS:-10}
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-10}
+    ports:
+      # your machine : container
+      - "127.0.0.1:8000:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
