@@ -1,0 +1,10 @@
+# Ignore everything, then allow only what the Dockerfile copies.
+# This keeps .env and other local files out of the build.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+**/__pycache__
+**/*.pyc
+**/.env
